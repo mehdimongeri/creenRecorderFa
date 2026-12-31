@@ -22,6 +22,9 @@ jobs:
           Copy-Item $exe.FullName ScreenRecorderFa/ffmpeg.exe
       - name: Publish self-contained app
         run: dotnet publish ScreenRecorderFa/ScreenRecorderFa.csproj -c Release -r win-x64 --self-contained true -o publish
+      - name: Include FFmpeg in publish folder
+        shell: pwsh
+        run: Copy-Item ScreenRecorderFa/ffmpeg.exe publish/ffmpeg.exe
       - name: Package
         shell: pwsh
         run: Compress-Archive -Path publish/* -DestinationPath ScreenRecorderFa-win-x64.zip
