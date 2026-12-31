@@ -32,7 +32,7 @@ public partial class MainWindow : Window
                 args.AddRange(["-filter_complex", "\"[1:a][2:a]amix=inputs=2:duration=longest:dropout_transition=2[aout]\"", "-map 0:v", "-map \"[aout]\""]);
             }
             args.AddRange(["-vf", $"\"scale={sizes[index]}:force_original_aspect_ratio=decrease,pad={sizes[index]}:(ow-iw)/2:(oh-ih)/2\"", "-r 60", "-c:v libx264", "-preset veryfast", "-pix_fmt yuv420p", "-c:a aac", "-b:a 192k", "-movflags +faststart", $"\"{output}\""]);
-            var psi = new ProcessStartInfo(ffmpegPath, string.Join(" ", args)) { UseShellExecute=false, CreateNoWindow=true, RedirectStandardError=true };
+            var psi = new ProcessStartInfo(ffmpegPath, string.Join(" ", args)) { UseShellExecute=false, CreateNoWindow=true, RedirectStandardError=true, RedirectStandardInput=true };
             recorder = new Process { StartInfo=psi, EnableRaisingEvents=true };
             recorder.Start();
             StartButton.IsEnabled=false; StopButton.IsEnabled=true; StatusText.Text="در حال ضبط…";
